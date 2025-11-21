@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Pruebas de Software</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        input, textarea, select {
+            width: 90%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #00e676;
+            font-weight: bold;
+        }
+
+        .error { color: #ff5252; font-weight: bold; }
+        .success { color: #00e676; font-weight: bold; }
+        .warning { color: #ffeb3b; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Simulador de Pruebas de Software</h1>
+    <div class="container">
+
+        <input type="text" id="nombre" placeholder="Tu nombre">
+
+        <input type="email" id="correo" placeholder="Correo electrónico">
+
+        <select id="tipo">
+            <option value="">Seleccione un tipo de prueba</option>
+            <option value="funcional">Prueba Funcional</option>
+            <option value="regresion">Prueba de Regresión</option>
+            <option value="integracion">Prueba de Integración</option>
+        </select>
+
+        <textarea id="descripcion" placeholder="Describe el caso de prueba"></textarea>
+
+        <button onclick="ejecutarPrueba()">Ejecutar prueba</button>
+        <button onclick="limpiar()">Limpiar</button>
+
+        <p id="resultado"></p>
+
+    </div>
+
+<script>
+    function ejecutarPrueba() {
+        let nombre = document.getElementById("nombre").value.trim();
+        let correo = document.getElementById("correo").value.trim();
+        let tipo = document.getElementById("tipo").value;
+        let descripcion = document.getElementById("descripcion").value.trim();
+        let resultado = document.getElementById("resultado");
+
+        // Reiniciar
+        resultado.innerHTML = "";
+
+        // Validaciones reales
+        if (nombre.length < 3) {
+            resultado.innerHTML = "<span class='error'>Error: El nombre es muy corto o está vacío.</span>";
+            return;
+        }
+
+        if (!correo.includes("@")) {
+            resultado.innerHTML = "<span class='error'>Error: Correo electrónico inválido.</span>";
+            return;
+        }
+
+        if (tipo === "") {
+            resultado.innerHTML = "<span class='warning'>Advertencia: Debes seleccionar un tipo de prueba.</span>";
+            return;
+        }
+
+        if (descripcion.length < 10) {
+            resultado.innerHTML = "<span class='warning'>Advertencia: La descripción es muy corta.</span>";
+            return;
+        }
+
+        // Si todo está bien
+        resultado.innerHTML = "<span class='success'>✔ Prueba exitosa. No se encontraron errores.</span>";
+    }
+
+    function limpiar() {
+        document.getElementById("nombre").value = "";
+        document.getElementById("correo").value = "";
+        document.getElementById("tipo").value = "";
+        document.getElementById("descripcion").value = "";
+        document.getElementById("resultado").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
+
